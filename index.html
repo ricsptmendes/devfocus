@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevFocus — temporizador Pomodoro e lista de tarefas para sessões de estudo e programação.">
+  <title>DevFocus — O teu espaço de foco</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="./" aria-label="DevFocus, início"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span> Dev<span>Focus</span></a>
+      <span class="tag">FOCO · PRODUTIVIDADE</span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">O TEU ESPAÇO DE FOCO</p>
+      <h1 id="page-title">Menos distrações.<br><em>Mais progresso.</em></h1>
+      <p>Organiza as tuas tarefas e trabalha uma sessão de cada vez.</p>
+    </section>
+    <div class="dashboard">
+      <section class="panel timer-panel" aria-labelledby="timer-heading">
+        <div class="panel-heading"><h2 id="timer-heading">Temporizador</h2><span class="indicator" id="timer-status">Pronto</span></div>
+        <div class="modes" role="group" aria-label="Tipo de sessão">
+          <button type="button" class="mode active" data-mode="focus" aria-pressed="true">Foco</button>
+          <button type="button" class="mode" data-mode="short" aria-pressed="false">Pausa curta</button>
+          <button type="button" class="mode" data-mode="long" aria-pressed="false">Pausa longa</button>
+        </div>
+        <div class="clock" id="clock">
+          <div class="clock-inner"><div id="time" role="timer" aria-label="Tempo restante">25:00</div><span id="mode-label">TEMPO DE FOCO</span></div>
+        </div>
+        <div class="timer-actions">
+          <button id="start" class="primary" type="button">Iniciar</button>
+          <button id="reset" class="secondary" type="button" title="Reiniciar temporizador">Reiniciar</button>
+        </div>
+        <p class="hint" id="timer-message" role="status">25 minutos para uma tarefa de cada vez.</p>
+      </section>
+      <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading"><h2 id="tasks-heading">As minhas tarefas</h2><span class="count" id="task-count">0 / 0</span></div>
+        <form id="task-form" class="task-form">
+          <label for="task-input" class="sr-only">Nova tarefa</label>
+          <input id="task-input" placeholder="O que vais fazer hoje?" maxlength="120" required autocomplete="off">
+          <button class="primary add" type="submit" aria-label="Adicionar tarefa">+</button>
+        </form>
+        <div class="task-progress" aria-hidden="true"><div id="task-progress-bar"></div></div>
+        <ul id="task-list" class="tasks"></ul>
+        <div id="empty" class="empty"><span aria-hidden="true">✓</span><p>A tua lista está vazia.</p><small>Adiciona uma tarefa para começar.</small></div>
+        <button id="clear-done" class="text-button" type="button" hidden>Limpar concluídas</button>
+        <p class="sr-only" role="status" id="task-message"></p>
+      </section>
+    </div>
+    <section class="stats" aria-label="Estatísticas de hoje">
+      <div><span>Sessões de foco hoje</span><strong id="sessions">0</strong></div>
+      <div><span>Minutos de foco hoje</span><strong id="minutes">0<span class="unit"> min</span></strong></div>
+      <div><span>Tarefas concluídas na lista</span><strong id="done-count">0</strong></div>
+    </section>
+    <footer>DevFocus · Feito com HTML, CSS e JavaScript <span>Os teus dados ficam no navegador.</span></footer>
+  </main>
+</body>
+</html>
